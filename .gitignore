@@ -7,3 +7,7 @@ __pycache__/
 .coverage
 data/raw/*
 !data/raw/.gitkeep
+
+# Local frontend backups
+frontend/index.html.bak
+frontend/index.html.bak2
