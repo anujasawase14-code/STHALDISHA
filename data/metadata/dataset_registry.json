@@ -1,0 +1,60 @@
+{
+  "datasets": [
+    {
+      "id": "raigad_ddmp_2025_26",
+      "name": "Raigad District Disaster Management Plan 2025-26",
+      "agency": "District Disaster Management Department, Raigad",
+      "source_url": "https://raigad.gov.in/en/disaster-management-department/",
+      "access_date": "2026-10-29",
+      "coverage": "Raigad district; detailed spatial coverage to be checked in source document",
+      "crs": "Not applicable to PDF document; any extracted spatial data CRS must be recorded separately",
+      "licence": "Not yet verified; check source terms before redistributing extracted data",
+      "role": "context",
+      "verification_status": "source_listed_not_downloaded_or_reviewed",
+      "local_path": null,
+      "notes": "Official district page lists the plan. This registry entry is a source lead, not proof of usable GIS layers."
+    },
+    {
+      "id": "maharashtra_landslide_plan",
+      "name": "Landslide Management Plan of Maharashtra",
+      "agency": "Maharashtra State Disaster Management Authority",
+      "source_url": "https://sdma.maharashtra.gov.in/en/landslide-management-plan-of-maharashtra/",
+      "access_date": "2026-10-29",
+      "coverage": "Village-wise landslide susceptibility/risk assessment across 11 districts; exact usable data format and access to verify",
+      "crs": "Not yet verified",
+      "licence": "Not yet verified; check source terms before redistribution",
+      "role": "hazard",
+      "verification_status": "source_listed_not_downloaded_or_reviewed",
+      "local_path": null,
+      "notes": "SDMA page states 483 high-priority villages across 11 districts including Raigad and Sangli. Not a locally validated GIS layer."
+    },
+    {
+      "id": "sangli_ddmp_2024",
+      "name": "Sangli District Disaster Management Plan 2024",
+      "agency": "Maharashtra State Disaster Management Authority",
+      "source_url": "https://sdma.maharashtra.gov.in/en/district-disaster-management-plan-ddmp/",
+      "access_date": "2026-10-29",
+      "coverage": "Sangli district; detailed spatial coverage to be checked in source document",
+      "crs": "Not applicable to PDF document; any extracted spatial data CRS must be recorded separately",
+      "licence": "Not yet verified; check source terms before redistributing extracted data",
+      "role": "context",
+      "verification_status": "source_listed_not_downloaded_or_reviewed",
+      "local_path": null,
+      "notes": "Official SDMA page lists a Sangli 2024 plan. This is a source lead, not proof of usable GIS layers."
+    },
+    {
+      "id": "raigad_ddmp_2024",
+      "name": "Raigad District Disaster Management Plan 2024",
+      "agency": "Maharashtra State Disaster Management Authority",
+      "source_url": "https://sdma.maharashtra.gov.in/en/district-disaster-management-plan-ddmp/",
+      "access_date": "2026-10-29",
+      "coverage": "Raigad district; detailed spatial coverage to be checked in source document",
+      "crs": "Not applicable to PDF document; any extracted spatial data CRS must be recorded separately",
+      "licence": "Not yet verified; check source terms before redistributing extracted data",
+      "role": "context",
+      "verification_status": "source_listed_not_downloaded_or_reviewed",
+      "local_path": null,
+      "notes": "Official SDMA page lists a Raigad 2024 plan. This is a source lead, not proof of usable GIS layers."
+    }
+  ]
+}
