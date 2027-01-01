@@ -55,6 +55,22 @@
       "verification_status": "source_listed_not_downloaded_or_reviewed",
       "local_path": null,
       "notes": "Official SDMA page lists a Raigad 2024 plan. This is a source lead, not proof of usable GIS layers."
+    },
+    {
+      "id": "ratnagiri_ddmp_2022_23",
+      "name": "Ratnagiri District Disaster Management Plan 2022-23",
+      "agency": "District Disaster Management Authority, Ratnagiri",
+      "source_url": "https://cdnbbs.s3waas.gov.in/s36143cc48107351648de16d8367dc5db4/uploads/2025/03/202503061644289775.pdf",
+      "access_date": "2026-11-04",
+      "coverage": "Ratnagiri district",
+      "crs": "Not applicable; PDF context document, not a GIS layer",
+      "licence": "Not independently verified; check source terms before redistribution",
+      "role": "context",
+      "verification_status": "document_downloaded_and_extracted_not_independently_verified",
+      "local_path": null,
+      "document_path": "data/external/ratnagiri/ratnagiri_ddmp_2022_23.pdf",
+      "extraction_path": "data/interim/ratnagiri/landslide_ddmp_extract.json",
+      "notes": "Official DDMP 2022-23. Historical landslide information extracted. Not a GIS layer, current hazard map, or verified safety assessment."
     }
   ]
 }

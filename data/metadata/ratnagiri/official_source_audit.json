@@ -1,0 +1,52 @@
+{
+  "project": "STHALDISHA",
+  "pilot": "Ratnagiri",
+  "generated_at": "2026-11-04T04:05:09.865399+00:00",
+  "purpose": "Portal accessibility audit only; not GIS data validation.",
+  "sources_checked": 3,
+  "results": [
+    {
+      "id": "maharashtra_sdma_landslide",
+      "name": "Maharashtra SDMA Landslide Management Plan",
+      "url": "https://sdma.maharashtra.gov.in/en/landslide-management-plan-of-maharashtra/",
+      "agency": "Maharashtra State Disaster Management Authority",
+      "data_type": "Landslide management / susceptibility source lead",
+      "http_status": 200,
+      "reachable": true,
+      "final_url": "https://sdma.maharashtra.gov.in/en/landslide-management-plan-of-maharashtra/",
+      "content_type": "text/html; charset=UTF-8",
+      "content_length": 116304,
+      "check_error": null,
+      "verification_status": "source_reachable_not_data_verified"
+    },
+    {
+      "id": "gsi_bhusanket",
+      "name": "GSI Bhusanket",
+      "url": "https://bhusanket.gsi.gov.in/",
+      "agency": "Geological Survey of India",
+      "data_type": "Geological and landslide information source lead",
+      "http_status": 200,
+      "reachable": true,
+      "final_url": "https://bhusanket.gsi.gov.in/",
+      "content_type": "text/html",
+      "content_length": 47763,
+      "check_error": null,
+      "verification_status": "source_reachable_not_data_verified"
+    },
+    {
+      "id": "bhuvan",
+      "name": "ISRO Bhuvan",
+      "url": "https://bhuvan.nrsc.gov.in/",
+      "agency": "National Remote Sensing Centre, ISRO",
+      "data_type": "Geospatial data and thematic mapping source lead",
+      "http_status": 200,
+      "reachable": true,
+      "final_url": "https://bhuvan.nrsc.gov.in/ngmaps",
+      "content_type": "text/html; charset=utf-8",
+      "content_length": 11045,
+      "check_error": null,
+      "verification_status": "source_reachable_not_data_verified"
+    }
+  ],
+  "warning": "A reachable website does not prove that downloadable, licensed, machine-readable GIS data exists or covers the Ratnagiri pilot area."
+}

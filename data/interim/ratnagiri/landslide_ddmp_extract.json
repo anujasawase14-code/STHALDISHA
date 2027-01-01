@@ -1,0 +1,44 @@
+{
+  "dataset_id": "ratnagiri_ddmp_landslide_2022_23",
+  "source_file": "data/external/ratnagiri/ratnagiri_ddmp_2022_23.pdf",
+  "source_pages": [34, 35, 36],
+  "source_type": "official_district_disaster_management_plan",
+  "reference_period": "2022-23",
+  "verification_status": "document_extracted_not_independently_verified",
+  "summary": {
+    "talukas_with_landslide_prone_areas": 9,
+    "villages_reported_landslide_prone": 211,
+    "major_historical_incidents_reported": 7,
+    "reported_deaths": 47,
+    "reported_houses_damaged": 16,
+    "highway_and_road_locations_reported": 22
+  },
+  "historical_incidents": [
+    {"date":"2005-07-26","village":"Mundhe-Payarwadi","taluka":"Chiplun","deaths":5,"houses_damaged":1},
+    {"date":"2009-09-30","village":"Vadad Hasol","taluka":"Rajapur","deaths":8,"houses_damaged":1},
+    {"date":"2010-06-18","village":"Harnai-Rajwadi","taluka":"Dapoli","deaths":8,"houses_damaged":2},
+    {"date":"2015-06-21","village":"Dabhol-Tembkarwadi","taluka":"Dapoli","deaths":5,"houses_damaged":2},
+    {"date":"2021-07-22","village":"Pedhe (Kumbharwadi)","taluka":"Chiplun","deaths":3,"houses_damaged":2},
+    {"date":"2021-07-22","village":"Posare","taluka":"Khed","deaths":16,"houses_damaged":7},
+    {"date":"2021-07-22","village":"Birmani","taluka":"Khed","deaths":2,"houses_damaged":1}
+  ],
+  "survey_information": {
+    "agencies": ["GSI", "GSDA"],
+    "survey_periods": ["2015-16", "2019-20", "2020-21"],
+    "chart_status": "not_digitized_due_to_uncertain_category_mapping",
+    "reported_total": 211,
+    "chart_values_must_not_be_used": true
+  },
+  "road_locations": {
+    "source_reported_count": 22,
+    "extracted_list_requires_manual_source_review": true,
+    "use_for_hazard_scoring": false
+  },
+  "limitations": [
+    "Historical document, not current ground truth",
+    "Not a GIS polygon or raster dataset",
+    "Village-level spatial boundaries are not supplied here",
+    "Not suitable for safety classification or relocation ranking",
+    "Chart values are not verified"
+  ]
+}

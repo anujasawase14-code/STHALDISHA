@@ -5,9 +5,15 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .coverage
+site/
 data/raw/*
 !data/raw/.gitkeep
 
 # Local frontend backups
 frontend/index.html.bak
 frontend/index.html.bak2
+frontend/index.html.before_*
+frontend/index.html.pre_*
+backend/main.py.before_*
+backend/main.py.pre_*
+data/metadata/dataset_registry.before_*.json

@@ -2,135 +2,301 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>STHALDISHA — Evidence-led Resilience Planning</title>
-<link rel="preconnect" href="https://unpkg.com"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>STHALDISHA | Evidence-led relocation support</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--navy:#142b3b;--ink:#182b37;--muted:#637481;--line:#e0e8e9;--paper:#f3f7f5;--white:#fff;--teal:#167d72;--teal-light:#e1f3ee;--amber:#9a6412;--amber-light:#fff3d9;--red:#a33d38;--shadow:0 8px 28px #193b4410;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}.topbar{background:var(--navy);color:#fff;padding:19px max(22px,calc((100% - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:#d5eee5;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}.brand h1{margin:0;font-size:20px;letter-spacing:.08em}.brand p{margin:4px 0 0;color:#c6d6dc;font-size:12px}.top-right{font-size:12px;color:#d4e3e7;text-align:right}.wrap{max-width:1440px;margin:auto;padding:24px 22px 42px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:4px 0 20px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;color:var(--teal)}h2{margin:6px 0 8px;font-size:clamp(23px,3vw,32px);letter-spacing:-.035em}.intro p{max-width:680px;color:var(--muted);line-height:1.55;margin:0;font-size:14px}.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--amber-light);color:var(--amber)}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:27px;font-weight:800;letter-spacing:-.04em;margin:7px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.main-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.9fr);gap:16px;align-items:start}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h3{font-size:15px;margin:0}.subhead{font-size:12px;color:var(--muted);margin-top:4px}.head-icon{width:34px;height:34px;border-radius:10px;background:#edf5f2;color:var(--teal);display:grid;place-items:center;font-size:17px}.map-wrap{position:relative}#map{height:440px;background:#e9f0ec}.map-note{padding:12px 18px;background:#f8fbf9;border-top:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--muted)}.side-stack{display:grid;gap:16px}.pad{padding:18px 19px}.status-card{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:12px;background:var(--amber-light);color:#704a12}.status-symbol{font-size:20px;line-height:1}.status-card strong{font-size:13px}.status-card p{font-size:12px;line-height:1.5;margin:5px 0 0}.progress-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin:18px 0 8px}.progress{height:7px;border-radius:99px;background:#e8eeec;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}.checklist{display:grid;gap:0;margin-top:7px}.check{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #edf1ef}.check:last-child{border-bottom:0}.check .icon{width:23px;height:23px;border-radius:7px;display:grid;place-items:center;background:#f0f3f2;color:#687a80;flex:none;font-size:12px;font-weight:800}.check.done .icon{background:var(--teal-light);color:var(--teal)}.check strong{display:block;font-size:12px}.check small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}.dataset-tools{display:flex;gap:9px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}input,select{border:1px solid #d8e2e0;border-radius:9px;padding:10px 11px;font:inherit;font-size:12px;color:var(--ink);background:#fff;min-width:0}input{flex:1}.dataset-list{padding:0 18px}.dataset{padding:15px 0;border-bottom:1px solid #edf1ef}.dataset:last-child{border-bottom:0}.dataset-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.dataset h4{margin:0;font-size:13px;line-height:1.4}.tag{display:inline-block;border-radius:6px;background:#f1f3f3;color:#596b72;font-size:10px;padding:5px 7px;font-weight:800;white-space:nowrap}.dataset-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}.dataset a{display:inline-block;margin-top:7px;color:var(--teal);font-size:11px;font-weight:750;text-decoration:none}.dataset a:hover{text-decoration:underline}.empty{padding:22px 0;color:var(--muted);font-size:12px}.notice{margin-top:16px;padding:15px 17px;border:1px solid #f0dfb7;background:#fffaf0;border-radius:13px;display:flex;gap:12px;color:#77551c;font-size:12px;line-height:1.55}.notice strong{color:#62420d}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:22px 2px 0;font-size:11px;color:var(--muted)}button{cursor:pointer;border:1px solid #d6e2df;background:#fff;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:750;color:var(--ink)}button:hover{background:#f1f8f5}.loading{color:var(--muted);font-size:12px}
-.actionbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.actionbar button{border-color:#cdded9}
-#export-report{background:var(--teal-light);border-color:#c6e5dc;color:#125e56}
-#demo-message{flex-basis:100%;font-size:12px;line-height:1.5;color:var(--muted);padding-top:3px}
-@media(max-width:950px){.main-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:flex-start;flex-direction:column}#map{height:370px}}@media(max-width:520px){.wrap{padding:17px 12px 28px}.topbar{padding:15px 14px}.top-right{display:none}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:23px}.panel-head,.pad{padding:15px}.dataset-tools{padding:12px}.dataset-list{padding:0 14px}#map{height:330px}}
+:root{--ink:#18312d;--green:#246b57;--mint:#eaf4ef;--line:#d8e4dd;--paper:#f4f7f5;--muted:#60716b;--amber:#9b6500;--red:#b42318;--gray:#667085}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#174c40;color:white;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:800;letter-spacing:.03em}.subtitle{color:#d8eee5;font-size:.85rem}
+.banner{background:#fff1c7;color:#6b4b00;padding:10px 18px;font-weight:650;border-bottom:1px solid #ead89f}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 0;max-width:1700px;margin:auto}
+button,select,input{font:inherit;border:1px solid #cbd8d1;border-radius:8px;background:#fff;padding:8px 10px;color:var(--ink)}
+button{cursor:pointer;font-weight:650}button:hover{background:var(--mint)}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}
+.layout{max-width:1700px;margin:auto;padding:12px 16px 18px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,.85fr);gap:14px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 2px 8px #18312d08}
+.panelhead{padding:13px 15px;border-bottom:1px solid #e8efeb;display:flex;justify-content:space-between;align-items:center;gap:10px}.panelhead h2{font-size:1rem;margin:0}.sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+#map{height:min(67vh,700px);min-height:430px}.mapfoot{padding:10px 14px;color:var(--muted);font-size:.78rem;border-top:1px solid #edf1ee}
+.mapkey{display:flex;gap:7px;flex-wrap:wrap;padding:10px 13px;border-bottom:1px solid #edf1ee}.key{display:flex;align-items:center;gap:6px;font-size:.78rem;color:#43564f}.swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
+.rightcol{display:flex;flex-direction:column;gap:14px;min-width:0}.pad{padding:13px 15px}.status{display:inline-flex;border-radius:99px;padding:5px 9px;font-weight:800;font-size:.76rem;background:#fff1cc;color:#795300}.status.green{background:#d9f3e4;color:#17603f}.status.red{background:#fde2df;color:#9b1c13}.status.gray{background:#e9edf0;color:#475467}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.metric{border:1px solid var(--line);background:#fbfdfb;border-radius:9px;padding:10px}.metric b{display:block;font-size:1.2rem}.metric span{font-size:.75rem;color:var(--muted)}
+.notice{padding:10px 12px;border:1px solid #f0dca6;background:#fff8e5;border-radius:9px;color:#75520a;font-size:.82rem}
+.sectiontitle{font-weight:800;letter-spacing:.045em;font-size:.78rem;color:#326454;margin:14px 0 7px}.site{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:7px 0;cursor:pointer}.site:hover,.site.selected{border-color:#39866e;background:#f0f8f4}.site small{display:block;color:var(--muted);font-size:.75rem}.pill{font-size:.72rem;font-weight:800;border-radius:99px;padding:4px 7px;white-space:nowrap}.pill.red{background:#fde2df;color:#9b1c13}.pill.amber{background:#fff0cc;color:#805500}.pill.gray{background:#e9edf0;color:#475467}.pill.green{background:#d9f3e4;color:#17603f}
+.checks{display:grid;gap:8px}.check{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #eef2ef}.check:last-child{border:0}.check .symbol{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:#e9f5ee;color:#267455;font-weight:900;flex-shrink:0}.check.pending .symbol{background:#edf0f2;color:#667085}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.8rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e8efeb;vertical-align:top}th{background:#f7faf8;font-size:.74rem;color:#52645c;position:sticky;top:0}
+.progress{height:6px;background:#e7eeea;border-radius:10px;overflow:hidden;margin:8px 0 12px}.progress span{display:block;height:100%;background:#268269;width:20%;transition:width .25s}
+.source{padding:10px 0;border-bottom:1px solid #edf1ee}.source:last-child{border:0}.source b{font-size:.84rem}.source p{margin:4px 0;color:var(--muted);font-size:.76rem}
+.small{font-size:.76rem;color:var(--muted)}.footer{max-width:1700px;margin:0 auto;padding:0 16px 18px;color:var(--muted);font-size:.75rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.leaflet-control-layers{border-radius:9px!important}.leaflet-popup-content{font-size:13px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rightcol .wide{grid-column:1/-1}#map{height:52vh;min-height:350px}}
+@media(max-width:620px){header{align-items:flex-start}.rightcol{display:flex}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{padding:10px}.toolbar{padding:10px 10px 0}#map{min-height:320px}.site{align-items:flex-start;flex-direction:column}}
+
+/* STHALDISHA visual refinement */
+:root{--ink:#17332d;--green:#176b55;--mint:#eaf5ef;--line:#dce8e1;--paper:#f3f7f5;--muted:#64756e}
+body{background:radial-gradient(ellipse at top left,#e5f1eb 0,transparent 38%),var(--paper)}
+header{background:linear-gradient(115deg,#103f35,#176b55 62%,#25836a);padding:20px clamp(16px,3vw,34px);box-shadow:0 5px 22px #123d3020}
+.brand{font-size:1.45rem}
+.banner{padding:9px clamp(16px,3vw,34px);font-size:.82rem}
+.toolbar{padding-top:14px;max-width:1540px}
+.layout{max-width:1540px;gap:16px;padding-top:16px}
+.panel{border-color:#dce8e1;border-radius:16px;box-shadow:0 5px 18px #173d2d0a}
+.panelhead{padding:14px 17px;background:linear-gradient(180deg,#fff,#fbfdfb)}
+.panelhead h2{font-size:1.02rem}
+.pad{padding:15px 17px}
+#map{height:min(61vh,650px);min-height:390px}
+.mapkey{background:#fbfdfb}
+.metrics{gap:9px}
+.metric{background:linear-gradient(145deg,#fff,#f5faf7);border-color:#e0ebe4;border-radius:12px;padding:11px}
+.metric b{font-size:1.3rem;color:#176b55}
+.notice{border-radius:11px;line-height:1.5}
+.sectiontitle{font-size:.7rem;letter-spacing:.09em}
+.checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.check{background:#f8fbf9;border:1px solid #e7efea;border-radius:10px;padding:9px;gap:8px;min-width:0}
+.check:last-child{border:1px solid #e7efea}
+.check .symbol{width:19px;height:19px}
+.check b{font-size:.8rem;line-height:1.35}
+.check .small{font-size:.7rem;line-height:1.4;margin-top:3px}
+.site{border-radius:11px;padding:10px 12px}
+table{font-size:.78rem}
+th,td{padding:9px 10px}
+th{background:#f2f8f4}
+.source{padding:12px 2px}
+.footer{max-width:1540px}
+button{transition:background .15s ease,border-color .15s ease,transform .15s ease}
+button:hover{transform:translateY(-1px)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rightcol .wide{grid-column:1/-1}}
+@media(max-width:620px){header{padding:16px}.brand{font-size:1.2rem}.checks{grid-template-columns:1fr}.rightcol{display:flex}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.metric{padding:8px}.metric b{font-size:1.1rem}.metric span{font-size:.68rem}.layout{padding:10px}.toolbar{padding:10px 10px 0}#map{min-height:320px}.panelhead{padding:12px 13px}.pad{padding:12px 13px}}
+
+
+/* Scientific workflow and full-width evidence layout */
+.wide{grid-column:1/-1}
+.method-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.method-step{min-width:0;border:1px solid var(--line);background:linear-gradient(150deg,#fff,#f6faf7);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.method-no{font-size:.72rem;font-weight:850;letter-spacing:.1em;color:#268269}
+.method-step b{font-size:.85rem;line-height:1.35}
+.method-step p{font-size:.75rem;color:var(--muted);line-height:1.5;margin:0}
+.method-step .pill{white-space:normal}
+@media(max-width:1100px){.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.method-grid{grid-template-columns:1fr}.wide{grid-column:1/-1}}
+
 </style></head>
 <body>
-<header class="topbar"><div class="brand"><div class="mark">S</div><div><h1>STHALDISHA</h1><p>Evidence-led resilience & relocation planning</p></div></div><div class="top-right">SEVA INNOVATION CHALLENGE<br>WORKING MVP · BUILD 0.2</div></header>
-<main class="wrap">
-<section class="intro"><div><div class="eyebrow">Decision support workspace</div><h2>Make the evidence visible.<br>Keep the decisions accountable.</h2><p>A transparent workspace for reviewing hazard-data readiness and planning responsible next steps. The current build tracks evidence gaps; it does not classify locations as safe or recommend relocation sites.</p></div><span class="pill"><span class="dot"></span><span id="top-status">Checking evidence status</span></span></section>
-<section class="stats" aria-label="Project status metrics">
-<div class="stat"><div class="stat-label">API status</div><div class="stat-value" id="api-health">—</div><div class="stat-foot">Local service connection</div></div>
-<div class="stat"><div class="stat-label">Source records</div><div class="stat-value" id="dataset-count">—</div><div class="stat-foot">Sources listed for review</div></div>
-<div class="stat"><div class="stat-label">Verified hazard layers</div><div class="stat-value" id="hazard-count">—</div><div class="stat-foot">Must be locally validated</div></div>
-<div class="stat"><div class="stat-label">Readiness checks</div><div class="stat-value" id="ready-count">0/5</div><div class="stat-foot">Evidence gates completed</div></div>
+<header><div><div class="brand">STHALDISHA · स्थळदिशा</div><div class="subtitle">Evidence-led multi-hazard relocation decision support · Seva Innovation Challenge</div></div><div class="subtitle">Prototype mode · Explainable, review-first workflow</div></header>
+<div class="banner">⚠ DEMO SCENARIO — map overlays and site records below are synthetic examples for interaction testing, not real hazard observations or relocation advice.</div>
+<div class="toolbar">
+<button id="resetMap">⌖ Reset map</button><button id="replay" class="primary">▶ Start walkthrough</button><button id="export">⇩ Export evidence report</button>
+<label class="small" style="align-self:center">Scenario <select id="scenario"><option value="baseline">Baseline evidence gap</option><option value="review">Review-required example</option><option value="dataGap">Missing-data example</option></select></label>
+<label class="small" style="align-self:center"><input type="checkbox" id="demoMode" checked> Show synthetic demo layers</label>
+</div>
+<main class="layout">
+<section class="panel">
+<div class="panelhead"><div><h2>GIS context & evidence layers</h2><div class="sub">Ratnagiri source context · illustrative demo geometry, not a validated district boundary</div></div><span class="status gray" id="mapStatus">DEMO LAYERS ON</span></div>
+<div class="mapkey">
+<span class="key"><i class="swatch" style="background:#c63c32"></i>Hazard-constrained example</span><span class="key"><i class="swatch" style="background:#d89018"></i>Review required</span><span class="key"><i class="swatch" style="background:#75808a"></i>Insufficient evidence</span><span class="key"><i class="swatch" style="background:#2c8a60"></i>Potential for further assessment</span>
+</div><div id="map"></div><div class="mapfoot">Basemap © OpenStreetMap contributors. Synthetic shapes are deliberately labelled and are not validated hazard boundaries. No safety ranking is produced.</div>
 </section>
+<div class="rightcol">
+<section class="panel">
+<div class="panelhead"><div><h2>Evidence readiness</h2><div class="sub">Backend status + scenario-specific demo checklist</div></div><span class="status" id="evidenceBadge">INSUFFICIENT EVIDENCE</span></div>
+<div class="pad"><div class="metrics"><div class="metric"><b id="apiValue">…</b><span>API health</span></div><div class="metric"><b id="datasetValue">…</b><span>Source records</span></div><div class="metric"><b id="hazardValue">0</b><span>Verified hazard layers</span></div></div>
+<div class="notice" id="evidenceMessage">Checking live backend status…</div>
+<div class="sectiontitle">READINESS GATES</div><div class="progress"><span id="progressFill"></span></div><div class="small" id="progressText">Loading checklist…</div><div class="checks" id="checks"></div>
+</div></section>
+<section class="panel">
+<div class="panelhead"><div><h2>Habitation status</h2><div class="sub">Synthetic records · select one to inspect its evidence</div></div><span class="small">5 example records</span></div><div class="pad" id="habitations"></div>
+</section>
+<section class="panel">
+<div class="panelhead"><div><h2>Candidate-site comparison</h2><div class="sub">Compare evidence completeness, not “safety”</div></div><span class="status gray">NO RANKING</span></div>
+<div class="pad"><div class="small">Select a site below. The table explains which evidence is present or missing; no best-site recommendation is calculated.</div>
+<div class="notice" style="margin-top:9px">
+<b>Important interpretation:</b> Evidence completeness is not equivalent to site suitability. Missing evidence prevents a reliable conclusion.
+</div><div id="siteDetail" class="notice" style="margin-top:9px;margin-bottom:9px">Select comparison sites to inspect evidence gaps.</div><div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Evidence item</th><th id="siteAHead">Site C1</th><th id="siteBHead">Site C2</th></tr></thead><tbody id="compareRows"></tbody></table></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><label class="small">Compare A <select id="compareA"><option>C1</option><option>C2</option><option>C3</option><option>C4</option></select></label><label class="small">Compare B <select id="compareB"><option>C2</option><option>C1</option><option>C3</option><option>C4</option></select></label></div></div>
+</section>
+</div>
+<section class="panel wide">
+<div class="panelhead"><div><h2>Scientific methodology & analysis status</h2><div class="sub">Evidence-led workflow · implementation status is shown honestly</div></div><span class="status gray">METHOD FRAMEWORK</span></div>
+<div class="pad">
+<div class="method-grid">
+<div class="method-step"><span class="method-no">01</span><b>Data inventory & provenance</b><span class="pill amber">IN PROGRESS</span><p>Source register created. Source date, scale, geographic coverage, licence and suitability still require dataset-level verification.</p></div>
+<div class="method-step"><span class="method-no">02</span><b>Data acquisition & harmonisation</b><span class="pill gray">PENDING</span><p>Obtain authoritative hazard, DEM, drainage, land-use, settlement and administrative-boundary data; align CRS and spatial reference.</p></div>
+<div class="method-step"><span class="method-no">03</span><b>GIS quality control</b><span class="pill amber">FRAMEWORK READY</span><p>Technical checks cover file readability, CRS, geometry and spatial metadata. No local hazard files have been checked yet.</p></div>
+<div class="method-step"><span class="method-no">04</span><b>Hazard & exposure analysis</b><span class="pill gray">PENDING</span><p>Assess hazard evidence separately, then examine exposure of settlements, population and infrastructure through spatial overlay. Vulnerability needs additional social and infrastructure evidence.</p></div>
+<div class="method-step"><span class="method-no">05</span><b>Site suitability & validation</b><span class="pill gray">PENDING</span><p>Compare slope, flood and landslide evidence, drainage, access, water, land use and tenure. MCDA weights, sensitivity testing, field checks and community review are not yet validated.</p></div>
+</div>
+<div class="notice" style="margin-top:12px">
+<b>Proposed MCDA framework</b>
+<p class="small">Proposed criteria groups and parameters for future evidence-based site comparison:</p>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Criteria group</th><th>Proposed parameters</th></tr>
+</thead>
+<tbody>
+<tr><td>Hazard</td><td>Landslide susceptibility, flood hazard evidence</td></tr>
+<tr><td>Terrain</td><td>Slope, elevation, drainage characteristics</td></tr>
+<tr><td>Accessibility</td><td>Road connectivity, access to essential services</td></tr>
+<tr><td>Resources</td><td>Water availability and resource access</td></tr>
+<tr><td>Land</td><td>Land use, land ownership and tenure</td></tr>
+<tr><td>Social</td><td>Population exposure, vulnerability and community acceptance</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small"><b>Proposed weighted multi-criteria comparison — implementation and validation pending.</b></p>
+<p class="small">Future implementation will require evidence normalization, justified criterion weights, sensitivity analysis, stakeholder consultation and field validation. Missing or unverified criteria must not be treated as favourable scores.</p>
+</div>
 
-<section class="actionbar" aria-label="Demo tools">
-  <button id="reset-map" type="button">⌖ Reset map view</button>
-  <button id="export-report" type="button">↓ Export evidence report</button>
-  <button id="demo-next" type="button">▶ Demo walkthrough</button>
-  <div id="demo-message" role="status">Demo tools ready. Evidence status is based on the local API.</div>
+<div class="notice" style="margin-top:12px"><b>Scientific guardrail:</b> Hazard describes a potentially damaging process; exposure describes people and assets in its reach; vulnerability describes how susceptible they are. Missing data is not low risk. No automatic safe-site declaration or relocation ranking is produced.</div>
+</div>
 </section>
-<div class="main-grid">
-<section class="panel"><div class="panel-head"><div><h3>Geographic context</h3><div class="subhead">Raigad is a provisional orientation only</div></div><span class="head-icon">⌖</span></div><div class="map-wrap"><div id="map" aria-label="Map centred on provisional Raigad context"></div></div><div class="map-note">Basemap © OpenStreetMap contributors. The marker is illustrative only—not a selected pilot boundary, hazard result, or safety finding. Hazard overlays are intentionally disabled until source data is validated.</div></section>
-<div class="side-stack">
-<section class="panel"><div class="panel-head"><div><h3>Evidence readiness</h3><div class="subhead">Do not mistake missing data for low risk</div></div><span class="head-icon">✓</span></div><div class="pad"><div class="status-card"><div class="status-symbol">!</div><div><strong id="assessment-status">ASSESSMENT NOT READY</strong><p id="assessment-message">Loading current evidence status…</p></div></div><div class="progress-label"><strong>Readiness checklist</strong><span id="progress-text">0 of 5 complete</span></div><div class="progress"><span id="progress-bar"></span></div><div class="checklist" id="checklist"></div></div></section>
-<section class="panel"><div class="panel-head"><div><h3>Dataset source register</h3><div class="subhead">Source leads are not verified GIS layers</div></div><button id="refresh" type="button">↻ Refresh</button></div><div class="dataset-tools"><input id="search" type="search" placeholder="Search source, agency, coverage…" aria-label="Search datasets"><select id="filter" aria-label="Filter datasets"><option value="all">All records</option><option value="hazard">Hazard sources</option><option value="context">Context sources</option><option value="verified">Verified only</option></select></div><div id="registry" class="dataset-list"><p class="empty">Loading registry…</p></div></section>
-</div></div>
-<div class="notice"><div style="font-size:18px">⚠</div><div><strong>Responsible-use guardrail</strong><br>STHALDISHA currently provides evidence tracking only. No hazard scoring, candidate ranking, relocation instruction, or claim of safety is active. Any future assessment needs validated and licensed data, transparent methods, field verification, and government and community review.</div></div>
-<footer class="footer"><span>STHALDISHA · Seva Innovation Challenge</span><span id="last-updated">Status not yet refreshed</span><span><a href="/docs" style="color:inherit">API documentation ↗</a></span></footer>
+<section class="panel wide">
+<div class="panelhead"><div><h2>Ratnagiri historical landslide evidence</h2><div class="sub">District Disaster Management Plan 2022–23 · pages 34–36</div></div><span class="status gray" id="ratnagiriStatus">LOADING</span></div>
+<div class="pad">
+<div class="small" style="margin-bottom:8px">
+<b>Document-reported historical figures</b> · As reported in the Ratnagiri District Disaster Management Plan 2022–23, pages 34–36. These figures are historical document extracts and have not been independently verified.
+</div>
+<div id="ratnagiriMetrics" class="notice">Loading historical evidence…</div>
+<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Village</th><th>Taluka</th><th>Deaths</th><th>Houses damaged</th></tr></thead><tbody id="ratnagiriIncidents"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+<p class="small" id="ratnagiriCaution">Historical records only; not a current safety assessment.</p>
+</div></section>
+<section class="panel wide">
+<div class="panelhead"><div><h2>Dataset source register</h2><div class="sub">Source leads are not verified GIS layers</div></div><button id="refresh">↻ Refresh</button></div><div class="pad"><input id="sourceSearch" type="search" placeholder="Search source, agency, status…" style="width:100%;margin-bottom:8px"><div class="small" id="sourceCount"></div><div id="registry"><div class="small">Loading registry…</div></div>
+<div class="sectiontitle">SPATIAL FILE VALIDATION</div>
+<div id="spatialValidation" class="notice">Loading spatial validation…</div></div>
+</section>
 </main>
+<div class="footer"><span>STHALDISHA · Seva Innovation Challenge</span><span id="lastRefresh">Not refreshed yet</span><span>Responsible-use guardrail: no safety certification, no relocation orders.</span></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map=L.map('map',{scrollWheelZoom:false}).setView([18.08,73.42],9);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
-L.marker([18.08,73.42]).addTo(map).bindPopup('<b>Provisional map centre</b><br>Not a verified pilot boundary or safety assessment.');
-function renderChecklist(items=[]){
-  const done = items.filter(x => x.status === 'complete').length;
-  const total = items.length;
-  document.getElementById('ready-count').textContent = `${done}/${total}`;
-  document.getElementById('progress-text').textContent = `${done} of ${total} complete`;
-  document.getElementById('progress-bar').style.width =
-    `${total ? done/total*100 : 0}%`;
-
-  const target = document.getElementById('checklist');
-  target.replaceChildren();
-
-  items.forEach(x => {
-    const isDone = x.status === 'complete';
-    const row = document.createElement('div');
-    row.className = 'check' + (isDone ? ' done' : '');
-
-    const icon = document.createElement('div');
-    icon.className = 'icon';
-    icon.textContent = isDone ? '✓' : '—';
-
-    const body = document.createElement('div');
-    const title = document.createElement('strong');
-    title.textContent = x.label || x.id || 'Readiness check';
-
-    const detail = document.createElement('small');
-    detail.textContent = isDone
-      ? 'Recorded as complete by the evidence readiness API.'
-      : 'Pending verification; this does not indicate low or high hazard.';
-
-    body.append(title, detail);
-    row.append(icon, body);
-    target.append(row);
-  });
+const $=id=>document.getElementById(id);
+const map=L.map('map').setView([18.08,73.42],9);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const baseMarker=L.marker([18.08,73.42]).addTo(map).bindPopup('<b>Provisional map centre</b><br>Not a selected pilot boundary.');
+const syntheticLayer=L.layerGroup().addTo(map);
+const places=[
+{id:'A',name:'Demo Wadi A',lat:18.11,lng:73.36,status:'Hazard constrained',type:'red',note:'Synthetic illustrative constraint zone; needs real validated data.'},
+{id:'B',name:'Demo Wadi B',lat:18.04,lng:73.45,status:'Hazard constrained',type:'red',note:'Synthetic illustrative constraint zone; not a real hazard finding.'},
+{id:'C',name:'Demo Wadi C',lat:18.15,lng:73.49,status:'Review required',type:'amber',note:'Example record awaiting review and evidence.'},
+{id:'D',name:'Demo Wadi D',lat:18.00,lng:73.34,status:'Review required',type:'amber',note:'Example record with unresolved evidence gates.'},
+{id:'E',name:'Demo Wadi E',lat:18.07,lng:73.55,status:'Insufficient evidence',type:'gray',note:'Missing data must not be interpreted as low hazard.'}
+];
+const sites={
+C1:{name:'Site C1',status:'Potential for further assessment',type:'green',flood:'Mapped in synthetic demo only',landslide:'Data gap',access:'Not verified',water:'Not verified',tenure:'Not verified',community:'Pending'},
+C2:{name:'Site C2',status:'Hazard constrained (demo only)',type:'red',flood:'Synthetic overlap shown',landslide:'Not verified',access:'Not verified',water:'Not verified',tenure:'Not verified',community:'Pending'},
+C3:{name:'Site C3',status:'Insufficient evidence',type:'gray',flood:'Missing',landslide:'Missing',access:'Not verified',water:'Not verified',tenure:'Not verified',community:'Pending'},
+C4:{name:'Site C4',status:'Review required',type:'amber',flood:'Synthetic extent intersects',landslide:'Data gap',access:'Partial / unverified',water:'Not verified',tenure:'Not verified',community:'Pending'}
+};
+const demoChecks=[
+{id:'source_provenance',label:'Source inventory recorded',status:'complete',detail:'Registry records are present; this does not verify the underlying data.'},
+{id:'hazard_files',label:'Machine-readable hazard files obtained',status:'pending',detail:'No verified local hazard GIS files are registered.'},
+{id:'licence',label:'Licence and reuse rights checked',status:'pending',detail:'Confirm licence for every dataset before operational use.'},
+{id:'spatial_metadata',label:'Spatial metadata validated',status:'pending',detail:'CRS, extent, resolution and date must be checked.'},
+{id:'field_review',label:'Field and community review completed',status:'pending',detail:'Local validation and community review remain required.'}
+];
+let live={health:null,datasets:[],summary:null,readiness:null,spatialValidation:null}, replayTimer=null, replayStep=0;
+function statusPill(type,text){return `<span class="pill ${type}">${text}</span>`}
+function renderMapLayers(){
+syntheticLayer.clearLayers();
+if(!$('demoMode').checked){$('mapStatus').textContent='DEMO LAYERS OFF';return}
+$('mapStatus').textContent='DEMO LAYERS ON';
+const colors={red:'#c63c32',amber:'#d89018',gray:'#75808a',green:'#2c8a60'};
+places.forEach(p=>{const color=colors[p.type];L.circleMarker([p.lat,p.lng],{radius:8,color,fillColor:color,fillOpacity:.8,weight:2}).bindPopup(`<b>${p.name}</b><br>${p.status}<br><small>${p.note}</small>`).addTo(syntheticLayer)});
+L.rectangle([[18.025,73.32],[18.17,73.52]],{color:'#435c50',weight:2,dashArray:'6 5',fillOpacity:.04}).bindPopup('Illustrative demo extent only; not a validated pilot boundary.').addTo(syntheticLayer);
+Object.entries(sites).forEach(([id,s],i)=>{const coords=[[18.09,73.41],[18.055,73.46],[18.13,73.47],[18.025,73.39]][i];const c=colors[s.type];L.rectangle([[coords[0]-.012,coords[1]-.018],[coords[0]+.012,coords[1]+.018]],{color:c,fillColor:c,fillOpacity:.25,weight:2}).bindPopup(`<b>${s.name}</b><br>${s.status}<br><small>Synthetic example only</small>`).addTo(syntheticLayer)});
+}
+function renderChecks(){
+const checks=live.readiness?.checks?.length?live.readiness.checks:demoChecks;
+const complete=checks.filter(c=>c.status==='complete').length;
+$('progressFill').style.width=(complete/checks.length*100)+'%';
+$('progressText').textContent=`${complete} of ${checks.length} gates complete · evidence readiness only`;
+$('checks').innerHTML=checks.map(c=>`<div class="check ${c.status==='complete'?'':'pending'}"><span class="symbol">${c.status==='complete'?'✓':'–'}</span><div><b>${c.label}</b><div class="small">${c.status==='complete'?'Source inventory exists; individual source provenance and usability still require validation.':'Pending verification; this does not indicate low or high hazard.'}</div></div></div>`).join('');
+}
+function renderHabitations(){
+$('habitations').innerHTML=places.map(p=>`<div class="site" data-place="${p.id}"><div><b>${p.name}</b><small>${p.note}</small></div>${statusPill(p.type,p.status)}</div>`).join('');
+document.querySelectorAll('[data-place]').forEach(el=>el.addEventListener('click',()=>{const p=places.find(x=>x.id===el.dataset.place);map.setView([p.lat,p.lng],12);L.popup().setLatLng([p.lat,p.lng]).setContent(`<b>${p.name}</b><br>${p.status}<br>${p.note}`).openOn(map)}));
+}
+function renderCompare(){
+const a=$('compareA').value,b=$('compareB').value,sa=sites[a],sb=sites[b];$('siteAHead').textContent=sa.name;$('siteBHead').textContent=sb.name;
+const rows=[['Demo status',sa.status,sb.status],['Flood evidence',sa.flood,sb.flood],['Landslide evidence',sa.landslide,sb.landslide],['Access / road connectivity',sa.access,sb.access],['Water availability',sa.water,sb.water],['Land tenure',sa.tenure,sb.tenure],['Community review',sa.community,sb.community]];
+$('compareRows').innerHTML=rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const gapsA=rows.filter(r=>/missing|not verified|data gap|pending|unverified/i.test(r[1])).length;
+const gapsB=rows.filter(r=>/missing|not verified|data gap|pending|unverified/i.test(r[2])).length;
+$('siteDetail').textContent=`${sa.name}: ${gapsA} evidence items need follow-up · ${sb.name}: ${gapsB} evidence items need follow-up. These are demo-record completeness counts only—not hazard scores or a safety ranking.`;
+}
+function renderRegistry(){
+const items=live.datasets;
+if(!items.length){$('sourceCount').textContent='0 source records';$('registry').innerHTML='<div class="small">Registry unavailable. Start the backend and press Refresh.</div>';return}
+const q=($('sourceSearch')?.value||'').trim().toLowerCase();
+const filtered=items.filter(item=>JSON.stringify(item).toLowerCase().includes(q));
+$('sourceCount').textContent=`Showing ${filtered.length} of ${items.length} source records`;
+$('registry').innerHTML=filtered.length?filtered.map(item=>`<div class="source"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>${esc(item.name||'Unnamed dataset')}</b>${statusPill('gray',esc((item.verification_status||'unknown').replaceAll('_',' ')))}</div><p>${esc(item.agency||'Agency unrecorded')} · ${esc(item.role||'role unrecorded')} · ${esc(item.coverage||'coverage unrecorded')}</p><p>${esc(item.notes||item.description||'Source lead only; verify format, licence, date and geographic coverage.')}</p>${item.source_url?`<a href="${esc(item.source_url)}" target="_blank" rel="noreferrer">Open source reference ↗</a>`:''}</div>`).join(''):'<div class="small">No source records match this search.</div>';
+}
+function renderSpatialValidation(){
+const data=live.spatialValidation;
+if(!data){
+$('spatialValidation').textContent='Spatial validation data unavailable.';
+return;
+}
+const rows=(data.results||[]).map(item=>
+`<div class="check pending"><span class="symbol">–</span><div><b>${esc(item.name||item.id)}</b><div class="small">${esc(item.status)}</div></div></div>`
+).join('');
+$('spatialValidation').innerHTML=
+`<b>${data.files_checked??0} files checked · ${data.not_downloaded??0} not downloaded</b>
+<div class="checks">${rows}</div>
+<p class="small">${esc(data.message||'Technical GIS validation only.')}</p>`;
 }
 
-let records=[];
-function renderRegistry(){const target=document.getElementById('registry');const q=document.getElementById('search').value.trim().toLowerCase();const filter=document.getElementById('filter').value;const list=records.filter(x=>{const hay=[x.name,x.agency,x.coverage,x.notes,x.role].join(' ').toLowerCase();return (!q||hay.includes(q))&&(filter==='all'||(filter==='verified'?x.verification_status==='verified':x.role===filter));});target.replaceChildren();if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent=records.length?'No records match these filters.':'No source records registered yet.';target.append(p);return;}list.forEach(x=>{const card=document.createElement('article');card.className='dataset';const top=document.createElement('div');top.className='dataset-top';const name=document.createElement('h4');name.textContent=x.name||'Unnamed dataset';const tag=document.createElement('span');tag.className='tag';tag.textContent=(x.verification_status||'status unknown').replaceAll('_',' ');top.append(name,tag);const meta=document.createElement('div');meta.className='dataset-meta';meta.textContent=`${x.agency||'Agency unrecorded'} · ${x.role||'role unknown'} · ${x.coverage||'Coverage unknown'}`;card.append(top,meta);if(x.notes){const note=document.createElement('div');note.className='dataset-meta';note.textContent=x.notes;card.append(note);}if(x.source_url){const a=document.createElement('a');a.href=x.source_url;a.target='_blank';a.rel='noreferrer';a.textContent='Open source reference ↗';card.append(a);}target.append(card);});}
-async function loadStatus(){const button=document.getElementById('refresh');button.disabled=true;button.textContent='Loading…';try{const responses=await Promise.all([fetch('/api/health'),fetch('/api/datasets'),fetch('/api/assessment/summary'),fetch('/api/assessment/readiness')]);if(responses.some(r=>!r.ok))throw new Error('API request failed');const [health,data,summary,readiness]=await Promise.all(responses.map(r=>r.json()));records=data.datasets||[];renderChecklist(readiness.checks||[]);document.getElementById('api-health').textContent=(health.status||'unknown').toUpperCase();document.getElementById('dataset-count').textContent=data.count??records.length;document.getElementById('hazard-count').textContent=summary.hazard_layers_available??0;document.getElementById('assessment-status').textContent=(summary.status||'UNKNOWN').replaceAll('_',' ');document.getElementById('assessment-message').textContent=summary.message||'No assessment summary available.';document.getElementById('top-status').textContent=summary.status==='INSUFFICIENT_EVIDENCE'?'Evidence incomplete':'Review status available';document.getElementById('last-updated').textContent='Last refreshed: '+new Date().toLocaleString();renderRegistry();}catch(e){document.getElementById('api-health').textContent='OFFLINE';document.getElementById('top-status').textContent='API unavailable';document.getElementById('assessment-status').textContent='API UNAVAILABLE';document.getElementById('assessment-message').textContent='Start the local backend and refresh. No assessment has been run.';document.getElementById('registry').textContent='Registry could not be loaded. Check that the backend is running.';}finally{button.disabled=false;button.textContent='↻ Refresh';}}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-document.getElementById('reset-map').addEventListener('click',()=>{
-  map.setView([18.08,73.42],9);
-  document.getElementById('demo-message').textContent =
-    'Map reset to provisional Raigad orientation; this is not a verified pilot boundary.';
-});
-
-document.getElementById('export-report').addEventListener('click',()=>{
-  const report = {
-    project:'STHALDISHA',
-    generated_at:new Date().toISOString(),
-    purpose:'Evidence readiness tracking only',
-    map_context:'Provisional Raigad orientation; not a verified pilot boundary',
-    checklist:[...document.querySelectorAll('#checklist .check')].map(row=>({
-      label:row.querySelector('strong')?.textContent || '',
-      status:row.classList.contains('done')?'complete':'pending'
-    })),
-    datasets:records.map(x=>({
-      id:x.id,name:x.name,agency:x.agency,role:x.role,
-      verification_status:x.verification_status,source_url:x.source_url
-    })),
-    safety_assessment:false,
-    hazard_layers_available:Number(document.getElementById('hazard-count').textContent)||0,
-    warning:'Missing data does not imply low hazard or safety. No relocation recommendation is made.'
-  };
-  const blob = new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'sthaldisha-evidence-report.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  document.getElementById('demo-message').textContent =
-    'Evidence report exported as JSON. It records current registry and readiness status.';
-});
-
-let demoStep = 0;
-const demoSteps = [
-  {message:'Step 1/3 — Geographic context: the map marker is illustrative, not a verified pilot boundary.',target:'#map'},
-  {message:'Step 2/3 — Evidence readiness: pending checks are evidence gaps, not hazard ratings.',target:'#checklist'},
-  {message:'Step 3/3 — Dataset register: source leads require review before they can be treated as verified GIS layers.',target:'#registry'}
-];
-document.getElementById('demo-next').addEventListener('click',()=>{
-  const step = demoSteps[demoStep];
-  document.getElementById('demo-message').textContent = step.message;
-  document.querySelector(step.target)?.scrollIntoView({behavior:'smooth',block:'center'});
-  demoStep = (demoStep + 1) % demoSteps.length;
-  document.getElementById('demo-next').textContent =
-    demoStep === 0 ? '▶ Replay walkthrough' : '▶ Next demo step';
-});
-
-document.getElementById('refresh').addEventListener('click',loadStatus);document.getElementById('search').addEventListener('input',renderRegistry);document.getElementById('filter').addEventListener('change',renderRegistry);loadStatus();
+function renderRatnagiri(){
+ const d=live.ratnagiri;
+ if(!d || !d.summary){
+  $('ratnagiriStatus').textContent='UNAVAILABLE';
+  $('ratnagiriMetrics').textContent='Historical evidence API unavailable.';
+  return;
+ }
+ const x=d.summary;
+ $('ratnagiriStatus').textContent='HISTORICAL · NOT VERIFIED';
+ $('ratnagiriMetrics').innerHTML=[
+  ['Villages reported landslide-prone',x.villages_reported_landslide_prone],
+  ['Talukas',x.talukas_with_landslide_prone_areas],
+  ['Major incidents',x.major_historical_incidents_reported],
+  ['Reported deaths',x.reported_deaths],
+  ['Houses damaged',x.reported_houses_damaged]
+ ].map(([k,v])=>`<div class="notice"><b>${esc(k)}:</b> ${esc(v??'—')}</div>`).join('');
+ $('ratnagiriIncidents').innerHTML=(d.historical_incidents||[]).map(i=>
+  `<tr><td>${esc(i.date)}</td><td>${esc(i.village)}</td><td>${esc(i.taluka)}</td><td>${esc(i.deaths)}</td><td>${esc(i.houses_damaged)}</td></tr>`
+ ).join('');
+ $('ratnagiriCaution').textContent='Source: '+d.source+'; pages '+(d.source_pages||[]).join(', ')+'. Document extract not independently verified. Historical evidence only—not current ground truth, safety certification or relocation ranking.';
+}
+async function refresh(){
+$('apiValue').textContent='…';$('evidenceMessage').textContent='Checking backend…';
+try{
+const [h,d,s,r,sv]=await Promise.all(['/api/health','/api/datasets','/api/assessment/summary','/api/assessment/readiness','/api/datasets/spatial-validation'].map(async u=>{const res=await fetch(u);if(!res.ok)throw Error(u+' returned '+res.status);return res.json()}));
+const ratnagiri=await fetch('/api/ratnagiri/landslide-history').then(r=>r.ok?r.json():null).catch(()=>null);
+live={health:h,datasets:d.datasets||[],summary:s,readiness:r,spatialValidation:sv,ratnagiri};
+$('apiValue').textContent=(h.status||'unknown').toUpperCase();$('datasetValue').textContent=d.count??live.datasets.length;$('hazardValue').textContent=s.hazard_layers_available??0;
+$('evidenceBadge').textContent=(s.status||'UNKNOWN').replaceAll('_',' ');$('evidenceMessage').textContent=s.message||'Assessment status returned without a message.';
+$('evidenceBadge').className='status '+((s.status==='INSUFFICIENT_EVIDENCE')?'':'gray');
+renderChecks();renderRegistry();renderSpatialValidation();renderRatnagiri();
+}catch(e){live={health:null,datasets:[],summary:null,readiness:null,spatialValidation:null};$('apiValue').textContent='OFFLINE';$('datasetValue').textContent='—';$('hazardValue').textContent='—';$('evidenceBadge').textContent='API UNAVAILABLE';$('evidenceMessage').textContent='Backend unavailable. Demo interactions still work, but live evidence status is not available.';renderChecks();renderRegistry();renderSpatialValidation();renderRatnagiri()}
+$('lastRefresh').textContent='Last refreshed: '+new Date().toLocaleString();
+}
+function exportReport(){
+const report={project:'STHALDISHA',generated_at:new Date().toISOString(),mode:'synthetic_demo_plus_live_backend_status',warning:'Synthetic habitation/site/layer records are illustrative only. This is not a hazard assessment, safety certification, ranking, or relocation recommendation.',live_backend:{health:live.health,summary:live.summary,readiness:live.readiness,ratnagiri_historical_evidence:live.ratnagiri,dataset_count:live.datasets.length,datasets:live.datasets},synthetic_demo:{habitations:places,candidate_sites:sites,selected_comparison:[$('compareA').value,$('compareB').value]},guardrails:{safety_assessment:false,candidate_ranking:false,relocation_order:false}};
+const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sthaldisha-evidence-demo-report.json';a.click();URL.revokeObjectURL(url);
+}
+function stopReplay(){if(replayTimer)clearInterval(replayTimer);replayTimer=null;$('replay').textContent='▶ Start walkthrough'}
+function startReplay(){
+if(replayTimer){stopReplay();return}
+const steps=[()=>{map.setView([18.08,73.42],9);baseMarker.openPopup();$('evidenceMessage').textContent='Step 1/4: orient to the provisional area. This is not a selected pilot boundary.'},()=>{map.setView([18.11,73.36],11);$('evidenceMessage').textContent='Step 2/4: inspect example habitation records. All labels and geometries are synthetic.'},()=>{$('compareA').value='C1';$('compareB').value='C2';renderCompare();$('evidenceMessage').textContent='Step 3/4: compare evidence gaps. The prototype intentionally does not calculate a best or safest site.'},()=>{$('evidenceMessage').textContent='Step 4/4: check live readiness gates and export the evidence report. Missing data is not evidence of low hazard.';stopReplay()}];
+replayStep=0;$('replay').textContent='■ Stop walkthrough';steps[replayStep++]();replayTimer=setInterval(()=>{if(replayStep<steps.length)steps[replayStep++]();else stopReplay()},3500);
+}
+$('resetMap').addEventListener('click',()=>{map.setView([18.08,73.42],9);baseMarker.openPopup()});
+$('replay').addEventListener('click',startReplay);$('export').addEventListener('click',exportReport);$('refresh').addEventListener('click',refresh);
+$('compareA').addEventListener('change',renderCompare);$('compareB').addEventListener('change',renderCompare);
+$('sourceSearch').addEventListener('input',renderRegistry);
+$('demoMode').addEventListener('change',renderMapLayers);
+$('scenario').addEventListener('change',e=>{const v=e.target.value;const msg={baseline:'Baseline scenario selected: evidence is incomplete; no safety conclusion is available.',review:'Review-required scenario selected: example records need independent spatial and field validation.',dataGap:'Missing-data scenario selected: absence of a layer is not evidence of low hazard.'};$('evidenceMessage').textContent=msg[v];if(v==='review'){$('compareA').value='C4';$('compareB').value='C2'}else if(v==='dataGap'){$('compareA').value='C3';$('compareB').value='C1'}else{$('compareA').value='C1';$('compareB').value='C2'}renderCompare()});
+renderMapLayers();renderHabitations();renderCompare();refresh();
 </script></body></html>
